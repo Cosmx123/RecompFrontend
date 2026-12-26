@@ -403,7 +403,12 @@ namespace recompinput {
             };
             
             int profile_index_cont = players::is_single_player_mode() ? profiles::get_sp_controller_profile_index() : players_input_profile_indices[player_index].first;
-            int profile_index_kb = players::is_single_player_mode() ? profiles::get_sp_keyboard_profile_index() : players_input_profile_indices[player_index].second;
+                        int profile_index_kb = players::is_single_player_mode() ? profiles::get_sp_keyboard_profile_index() : players_input_profile_indices[player_index].second;
+            // Only the player assigned to the keyboard may read it
+            if (!players::is_single_player_mode() &&
+                players::get_player_input_device(player_index) != recompinput::InputDevice::Keyboard) {
+                profile_index_kb = -1;
+            }
             check_buttons(profile_index_cont);
             check_buttons(profile_index_kb);
 
